@@ -1,0 +1,13 @@
+import { makeGL, readGL, createCanvas } from './env.mjs'; import fs from 'fs';
+globalThis.document = { createElement: () => createCanvas(8, 8), createElementNS: () => createCanvas(8, 8) }; globalThis.self = globalThis; globalThis.window = globalThis;
+const { View } = await import('../src/view.js'), { Course } = await import('../src/course.js'), { Sim } = await import('../src/sim.js');
+const w = +process.argv[2] || 900, h = +process.argv[3] || 640, gl = makeGL(w, h), cv = { width: w, height: h, style: {}, addEventListener() {}, removeEventListener() {} };
+const v = new View(cv, { context: gl }); console.log('env', !v.noEnv); v.resize(w, h, w > h, 1); const C = new Course();
+const line = f => { const p = []; for (let i = 0; i <= 200; i++) p.push(f(i / 200)); return p; };
+C.addStroke(line(t => [Math.sin(t * 9) * 13, -24 + t * 48]), 0); C.addStroke(line(t => [16 * Math.cos(t * 7 + 1) * (1 - t * 0.5), 20 * Math.sin(t * 7 + 1) * (1 - t * .5)]), 5); for (const [t, x, z] of [['loop', 12, -14], ['tunnel', -12, -4], ['chime', 12, 5], ['jump', 0, 20], ['boost', -10, 16], ['spiral', 14, 14], ['hill', -14, -10], ['party', -3, 10]]) console.log(t, !!C.addGim(t, x, z, 12));
+const B = C.build(); console.log('高さ', B.maxH); v.build(B); fs.mkdirSync('/tmp/s', { recursive: true }); const save = n => fs.writeFileSync('/tmp/s/' + n + '.png', readGL(gl, w, h).toBuffer('image/png'));
+const go = (m, n) => { v.setMode(m, true); v.settle(); v.frame(0.016); v.frame(0.016); console.log(n, gl.getError()); save(n); };
+go('edit', 'edit'); go('all', 'all'); const S = new Sim(B); S.start(); S.add(); v.follow = S.balls[0]; const run = t => { for (let i = 0; i < t * 30; i++) { S.update(1 / 30); v.setBalls(S.balls); v.frame(1 / 30); } }; 
+const R = v.r.render.bind(v.r); let on = false; v.r.render = (s, c) => { if (on) R(s, c); };
+const snap = (m, n) => { v.setMode(m); run(1.2); on = true; run(0.034); on = false; save(n); console.log(n, S.balls[0].st, 's', S.balls[0].s.toFixed(0), 'v', S.balls[0].v.toFixed(1)); };
+snap('eye', 'eye1'); snap('eye', 'eye2'); snap('chase', 'chase1'); run(2); snap('eye', 'eye3'); snap('chase', 'chase2'); snap('eye', 'eye4');

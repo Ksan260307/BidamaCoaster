@@ -1,0 +1,3 @@
+import { Course } from '../src/course.js'; import * as R from './rails.mjs';
+const by = {}; for (let n = 0; n < 60; n++) { R.seed(100 + n * 977); const C = new Course(), a = []; for (let m = 0; m < 4; m++) { C.addStroke(R.hand(Math.floor(n * 7 + m * 3) % 6), m, 2); const B = C.build(); (by[m] = by[m] || []).push([B.maxH, C.total(), B.it]); } }
+for (const m in by) { const q = by[m].sort((a, b) => a[0] - b[0]); console.log(+m + 1, '本', [0.25, 0.5, 0.75, 0.9, 0.99].map(f => { const e = q[Math.floor(f * q.length)]; return e[0].toFixed(0) + '(' + e[1].toFixed(0) + 'm,' + e[2] + ')'; }).join(' ')); }

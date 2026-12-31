@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>ビー玉コースター</title>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#8fd0ff;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+canvas{position:fixed;left:0;top:0;width:100%;height:100%;display:block;touch-action:none}
+#err{display:none;position:fixed;left:0;top:0;right:0;bottom:0;z-index:9;background:rgba(24,42,74,.96);white-space:pre-wrap;word-break:break-word;align-items:center;justify-content:center;padding:32px;box-sizing:border-box;color:#fff;font:16px/1.7 sans-serif;text-align:center}
+#name{display:none;position:fixed;z-index:5;box-sizing:border-box;border:2px solid #2f9bff;outline:0;margin:0;padding:0 10px;background:#fff;color:#1f3350;font:600 17px/1.2 system-ui,sans-serif;border-radius:12px;-webkit-user-select:text;user-select:text;touch-action:auto}
+#start{display:none;position:fixed;left:0;top:0;right:0;bottom:0;z-index:8;box-sizing:border-box;padding:24px;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:linear-gradient(#4fb4ff,#bfe8ff);color:#17395e;font:600 16px/1.6 system-ui,sans-serif;text-align:center;cursor:pointer;touch-action:none}
+#start .row{position:relative;width:220px;height:110px;margin-bottom:6px}#start .row i{position:absolute;border-radius:50%}
+#start-name{font-size:clamp(20px,4.4vmin,32px);font-weight:800;color:#fff;text-shadow:0 2px 0 rgba(23,57,94,.35)}
+#start-big{font-size:clamp(28px,6.4vmin,48px);font-weight:800;line-height:1.25;background:#fff;border-radius:999px;padding:14px 34px;box-shadow:0 6px 0 rgba(23,57,94,.22)}
+#start-skip{display:none;margin-top:20px;min-height:48px;padding:0 22px;border:2px solid rgba(23,57,94,.4);border-radius:24px;background:transparent;color:#17395e;font:600 16px/1.2 system-ui,sans-serif;touch-action:none}
+#safe{position:fixed;visibility:hidden;pointer-events:none;width:0;height:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}</style></head>
+<body><canvas id="gl"></canvas><canvas id="hud"></canvas><input id="name" type="text" maxlength="24" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="コースの名前"><div id="safe"></div><div id="start"><div class="row" aria-hidden="true"><i style="left:10px;top:14px;width:186px;height:186px;border:14px solid transparent;border-bottom-color:#ff9f1c;box-sizing:border-box;top:-92px"></i><i style="left:36px;top:26px;width:38px;height:38px;background:radial-gradient(circle at 34% 30%,#fff 0 12%,#ff7b93 30%,#e01e4c)"></i><i style="left:92px;top:44px;width:38px;height:38px;background:radial-gradient(circle at 34% 30%,#fff 0 12%,#7cc4ff 30%,#1677dd)"></i></div><div id="start-name">ビー玉コースター</div><div id="start-big" role="button" tabindex="0">さわってはじめる</div><div id="start-note"></div><button id="start-skip" type="button">全画面にしないで遊ぶ</button></div><div id="err"></div><script src="game.js"></script></body></html>
